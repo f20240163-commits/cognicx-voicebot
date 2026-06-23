@@ -5,6 +5,7 @@ const axios = require('axios');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname)); // serves index.html and any other files in this folder
 
 // 🔒 ENTERPRISE CREDENTIALS (kept safely on the server, never sent to the browser)
 const GROQ_API_KEY = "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";

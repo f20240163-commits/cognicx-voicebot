@@ -285,7 +285,7 @@
             aiHistory.push({ role: 'user', content: userText });
 
             try {
-                const res = await fetch('http://localhost:3000/api/chat', {
+                const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ messages: aiHistory })
@@ -347,7 +347,7 @@
 
             try {
                 // Your Deepgram key stays safely on the server inside server.js.
-                const response = await fetch('http://localhost:3000/api/voice', {
+                const response = await fetch('/api/voice', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ text: text, voiceId: voiceId })
@@ -377,7 +377,7 @@
 
             try {
                 // Request a short-lived transient session token from your backend server
-                const tokenRes = await fetch('http://localhost:3000/api/get-deepgram-token');
+                const tokenRes = await fetch('/api/get-deepgram-token');
                 const tokenData = await tokenRes.json();
                 if(!tokenRes.ok || !tokenData.key) {
                     alert("Mic setup failed: " + (tokenData.error || "Unknown error. Check that node server.js is running."));
